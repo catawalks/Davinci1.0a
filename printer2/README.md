@@ -25,7 +25,7 @@ These stay the same as printer 1: rotation_distance (same drive gear), speed and
 ## Bring-up order
 
 1. Flash Klipper the same way as printer 1 and set `serial:`.
-2. **Thermistor check:** printer 1's board has a 1k hotend pullup (R27/R29). Check this board before heating. If it has the stock 4.7k pullup, the curve and `pullup_resistor` both have to change. With a separate thermometer, compare room temperature, then about 100 °C.
+2. **Thermistor check:** the board's 1k hotend pullup was measured on printer 1 (the community config's 4.7k is wrong). Printer 2's V6 thermistor is unknown, so printer 1's hand-fitted `DaVinci_e0` curve may not fit it. Before printing, check it against a K-type thermocouple at room temperature, about 100 °C and printing temperature, and refit the curve if it's off, the same way printer 1's was made.
 3. **Bed:** do the bed mod first. Z max of 193 assumes it.
 4. Home X, then Y, then Z, the same way as printer 1.
 5. **Extruder:** with the tube off, extrude 10 mm to check the direction (`dir_pin`). Then run a 100 mm test to check `rotation_distance`.
